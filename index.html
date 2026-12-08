@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="BIDYUT IMAGE ENHANCER - Enhance, restore and upscale your photographs with local and AI-powered processing.">
+
+  <title>BIDYUT IMAGE ENHANCER | BIDYUTSCREATIONS</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">B</div>
+      <div>
+        <h1>BIDYUT</h1>
+        <span>IMAGE ENHANCER</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" title="Toggle theme">
+        ☀
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <span class="eyebrow">AI PHOTO ENHANCEMENT STUDIO</span>
+
+      <h2>
+        Make Every Image
+        <span>Look Better.</span>
+      </h2>
+
+      <p>
+        Enhance image quality, restore old photographs
+        and upscale your pictures with ease.
+      </p>
+    </section>
+
+    <section class="workspace">
+
+      <div class="upload-panel" id="uploadPanel">
+
+        <div class="upload-icon">↑</div>
+
+        <h3>Upload Your Image</h3>
+
+        <p>
+          Drag and drop your photograph here
+          or browse your device.
+        </p>
+
+        <label for="imageInput" class="primary-btn">
+          Choose Image
+        </label>
+
+        <input
+          type="file"
+          id="imageInput"
+          accept="image/png,image/jpeg,image/webp"
+          hidden
+        >
+
+        <p class="file-info">
+          Supported formats: PNG, JPG, WebP
+        </p>
+
+      </div>
+
+      <section class="editor" id="editor" hidden>
+
+        <div class="editor-heading">
+          <h3>Your Image</h3>
+
+          <button id="removeImage" class="secondary-btn">
+            Remove Image
+          </button>
+        </div>
+
+        <div class="preview-area">
+
+          <div class="preview-card">
+            <span class="preview-label">Original</span>
+            <img id="originalPreview" alt="Original image">
+          </div>
+
+          <div class="preview-card">
+            <span class="preview-label">Enhanced</span>
+            <canvas id="resultCanvas"></canvas>
+          </div>
+
+        </div>
+
+        <div class="image-details" id="imageDetails">
+          Image details will appear here.
+        </div>
+
+        <div class="controls">
+
+          <h3>Enhancement Settings</h3>
+
+          <div class="control-group">
+            <label for="brightness">
+              Brightness
+              <span id="brightnessValue">100%</span>
+            </label>
+            <input type="range" id="brightness" min="50" max="150" value="100">
+          </div>
+
+          <div class="control-group">
+            <label for="contrast">
+              Contrast
+              <span id="contrastValue">100%</span>
+            </label>
+            <input type="range" id="contrast" min="50" max="150" value="100">
+          </div>
+
+          <div class="control-group">
+            <label for="saturation">
+              Saturation
+              <span id="saturationValue">100%</span>
+            </label>
+            <input type="range" id="saturation" min="0" max="200" value="100">
+          </div>
+
+          <div class="control-group">
+            <label for="sharpness">
+              Sharpness
+              <span id="sharpnessValue">0</span>
+            </label>
+            <input type="range" id="sharpness" min="0" max="100" value="0">
+          </div>
+
+          <div class="button-row">
+            <button id="enhanceButton" class="primary-btn">
+              Enhance Image
+            </button>
+
+            <button id="resetButton" class="secondary-btn">
+              Reset
+            </button>
+          </div>
+
+        </div>
+
+        <div class="advanced-controls">
+
+          <h3>AI & Advanced Tools</h3>
+
+          <div class="control-group">
+            <label for="upscaleSelect">Image Upscaling</label>
+            <select id="upscaleSelect">
+              <option value="1">Original Size</option>
+              <option value="2">2× Upscale</option>
+              <option value="4">4× Upscale</option>
+            </select>
+          </div>
+
+          <div class="button-row">
+            <button id="upscaleButton" class="secondary-btn">
+              Upscale Image
+            </button>
+
+            <button id="restoreButton" class="secondary-btn">
+              Restore Old Photo
+            </button>
+          </div>
+
+          <button id="aiEnhanceButton" class="primary-btn full-btn">
+            AI Enhance Image
+          </button>
+
+          <p class="small-note">
+            AI features require a configured cloud processing service.
+          </p>
+
+        </div>
+
+        <div class="download-panel">
+
+          <h3>Download Enhanced Image</h3>
+
+          <div class="control-group">
+            <label for="formatSelect">Output Format</label>
+            <select id="formatSelect">
+              <option value="image/png">PNG</option>
+              <option value="image/jpeg">JPG</option>
+              <option value="image/webp">WebP</option>
+            </select>
+          </div>
+
+          <button id="downloadButton" class="primary-btn full-btn">
+            Download Image
+          </button>
+
+        </div>
+
+      </section>
+
+    </section>
+
+    <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+
+  </main>
+
+  <footer>
+    <p>BIDYUT IMAGE ENHANCER</p>
+    <p>Enhance • Restore • Upscale</p>
+    <p>Created by Bidyut Kalita</p>
+    <p>© 2026 BIDYUTSCREATIONS. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
